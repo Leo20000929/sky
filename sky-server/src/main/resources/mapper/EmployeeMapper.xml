@@ -14,7 +14,7 @@
             <if test="idNumber!= null">id_number = #{idNumber},</if>
             <if test="status!= null">status = #{status},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
-            <if test="updateUser != null">update_User = #{updateUser},</if>
+            <if test="updateUser != null">update_User = #{updateUser}</if>
         </set>
         where id = #{id}
     </update>

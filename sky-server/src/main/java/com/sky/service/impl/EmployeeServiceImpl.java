@@ -120,4 +120,19 @@ public class EmployeeServiceImpl implements EmployeeService {
         return employeeMapper.getById(id);
     }
 
+    @Override
+    public void update(EmployeeDTO dto) {
+        Employee employee = new Employee();
+        //属性拷贝  dto -> employee
+        BeanUtils.copyProperties(dto, employee);
+        //补充更新时间和更新人
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
+        //调用mapper的更新方法
+        employeeMapper.update(employee);
+
+
+
+    }
+
 }

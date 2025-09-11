@@ -132,4 +132,17 @@ public class EmployeeController {
         Employee employee = employeeService.getById(id);
         return Result.success(employee);
     }
+
+    /**
+     * 编辑员工
+     * @param dto
+     * @return
+     */
+    @ApiOperation("编辑员工")
+    @PutMapping
+    public Result update(@RequestBody EmployeeDTO dto) {
+        log.info("编辑员工: {}", dto);
+        employeeService.update(dto);
+        return Result.success();
+    }
 }
