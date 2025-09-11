@@ -38,4 +38,10 @@ public interface EmployeeMapper {
      */
     // update employee set status = #{status} where id = #{id},
     void update(Employee employee);
+    /**
+     * 回显员工
+     * @param id
+     * @return
+     */
+    Employee getById(Long id);
 }

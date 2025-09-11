@@ -35,4 +35,11 @@ public interface EmployeeService {
      * @param id
      */
     void enableordisable(Integer status, Long id);
+
+    /**
+     * 回显员工
+     * @param id
+     * @return
+     */
+    Employee getById(Long id);
 }

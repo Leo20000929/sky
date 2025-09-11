@@ -119,4 +119,17 @@ public class EmployeeController {
         employeeService.enableordisable(status, id);
         return Result.success();
     }
+
+    /**
+     * 回显员工
+     * @param id
+     * @return
+     */
+    @ApiOperation("回显员工")
+    @GetMapping("/{id}")
+    public Result<Employee> getById(@PathVariable Long id) {
+        log.info("回显员工: id={}", id);
+        Employee employee = employeeService.getById(id);
+        return Result.success(employee);
+    }
 }
