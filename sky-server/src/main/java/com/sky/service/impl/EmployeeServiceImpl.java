@@ -78,11 +78,13 @@ public class EmployeeServiceImpl implements EmployeeService {
          //MD5加密补充密码
          employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes()));
          employee.setStatus(StatusConstant.ENABLE);
-         employee.setCreateTime(LocalDateTime.now());
-         employee.setUpdateTime(LocalDateTime.now());
-         //从ThreadLocal中获取当前登录用户的id
-         employee.setCreateUser(BaseContext.getCurrentId());
-         employee.setUpdateUser(BaseContext.getCurrentId());
+        //使用公共字段自动填充逻辑
+//         employee.setCreateTime(LocalDateTime.now());
+//         employee.setUpdateTime(LocalDateTime.now());
+//         //从ThreadLocal中获取当前登录用户的id
+//         employee.setCreateUser(BaseContext.getCurrentId());
+//         employee.setUpdateUser(BaseContext.getCurrentId());
+
          //2.调用mapper的新增方法，将员工对象存入employee表中
          employeeMapper.insert(employee);
     }
@@ -108,8 +110,9 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee employee = Employee.builder()
                 .id(id)
                 .status(status)
-                .updateTime(LocalDateTime.now())
-                .updateUser(BaseContext.getCurrentId())
+                //使用公共字段自动填充逻辑
+//                .updateTime(LocalDateTime.now())
+//                .updateUser(BaseContext.getCurrentId())
                 .build();
         employeeMapper.update(employee);
 
@@ -126,8 +129,9 @@ public class EmployeeServiceImpl implements EmployeeService {
         //属性拷贝  dto -> employee
         BeanUtils.copyProperties(dto, employee);
         //补充更新时间和更新人
-        employee.setUpdateTime(LocalDateTime.now());
-        employee.setUpdateUser(BaseContext.getCurrentId());
+        //使用公共字段自动填充逻辑
+//        employee.setUpdateTime(LocalDateTime.now());
+//        employee.setUpdateUser(BaseContext.getCurrentId());
         //调用mapper的更新方法
         employeeMapper.update(employee);
 
