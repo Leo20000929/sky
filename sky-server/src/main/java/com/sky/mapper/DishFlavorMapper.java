@@ -12,4 +12,6 @@ public interface DishFlavorMapper {
      */
 
     void insertBatch(List<DishFlavor> dishFlavorList);
+
+    void deleteBatch(List<Long> dishIds);
 }
