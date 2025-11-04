@@ -34,4 +34,9 @@ public interface DishService {
      * @param id
      */
     DishVO getById(Long id);
+    /**
+     * 修改菜品
+     * @param dto
+     */
+    void update(DishDTO dto);
 }

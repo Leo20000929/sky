@@ -21,4 +21,10 @@ public interface DishFlavorMapper {
      * @return
      */
     List<DishFlavor> selectByDishId(Long dishId);
+
+    /**
+     * 根据菜品id删除口味列表
+     * @param  dishId
+     */
+    void deleteByDishId(Long dishId);
 }

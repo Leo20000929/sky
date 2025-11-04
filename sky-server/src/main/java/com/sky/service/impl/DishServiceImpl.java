@@ -100,4 +100,27 @@ public class DishServiceImpl implements DishService {
         //3.返回DishVO对象
         return dishVO;
     }
+
+    @Transactional  //0.开启事务（涉及到多个表的增删改操作，需要开启事务）
+    public void update(DishDTO dto) {
+        Dish dish = new Dish();
+        BeanUtils.copyProperties(dto, dish);
+
+        //1.修改菜品的基本信息，dish表
+        dishMapper.update(dish);
+
+        //2.修改菜品的口味信息，dish_flavor表
+        //由于修改口味涉及到增删改操作，把旧数据都删掉，再添加新数据
+        dishFlavorMapper.deleteByDishId(dto.getId());
+
+        List<DishFlavor> flavors = dto.getFlavors();
+        if (flavors != null && flavors.size() > 0) {
+            // 关联菜品id
+            flavors.forEach(flavor -> {
+                flavor.setDishId(dish.getId());
+            });
+            dishFlavorMapper.insertBatch(flavors);
+        }
+
+    }
 }
