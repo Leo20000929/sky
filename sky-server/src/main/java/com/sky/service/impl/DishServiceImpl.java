@@ -84,4 +84,20 @@ public class DishServiceImpl implements DishService {
         //4.删除菜品口味信息表，dish_flavor表
         dishFlavorMapper.deleteBatch(ids);
     }
+
+    @Override
+    public DishVO getById(Long id) {
+        DishVO dishVO = new DishVO();
+
+        //1.根据菜品id查询菜品基本信息,封装到dishVO中
+        Dish dish = dishMapper.selectById(id);
+        BeanUtils.copyProperties(dish, dishVO);
+
+        //2.根据菜品id查询菜品口味list,封装到dishVO中
+        List<DishFlavor> flavors = dishFlavorMapper.selectByDishId(id);
+        dishVO.setFlavors(flavors);
+
+        //3.返回DishVO对象
+        return dishVO;
+    }
 }
